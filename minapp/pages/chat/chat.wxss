@@ -1,0 +1,139 @@
+/* pages/chat/chat.wxss */
+
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-dark);
+}
+
+/* Header */
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 30rpx;
+  background-color: var(--secondary);
+  border-bottom: 1rpx solid rgba(255,255,255,0.05);
+  flex-shrink: 0;
+}
+
+.character-badge {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  padding: 12rpx 30rpx;
+  border-radius: 30rpx;
+}
+
+.char-name {
+  color: white;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.reset-btn {
+  color: var(--text-secondary);
+  font-size: 26rpx;
+  padding: 10rpx 20rpx;
+}
+
+.reset-btn:active {
+  opacity: 0.6;
+}
+
+/* Message List */
+.message-list {
+  flex: 1;
+  padding: 30rpx;
+  overflow-y: scroll;
+}
+
+/* Welcome */
+.welcome {
+  text-align: center;
+  padding: 100rpx 0;
+  color: var(--text-secondary);
+  font-size: 28rpx;
+}
+
+/* Message */
+.message {
+  display: flex;
+  margin-bottom: 30rpx;
+}
+
+.message.user {
+  justify-content: flex-end;
+}
+
+.message.assistant {
+  justify-content: flex-start;
+}
+
+/* Bubble */
+.bubble {
+  max-width: 70%;
+  padding: 24rpx 30rpx;
+  border-radius: 20rpx;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.bubble.user {
+  background-color: var(--primary);
+  color: white;
+  border-bottom-right-radius: 8rpx;
+}
+
+.bubble.assistant {
+  background-color: var(--secondary);
+  color: var(--text-primary);
+  border-bottom-left-radius: 8rpx;
+}
+
+.bubble text {
+  word-break: break-all;
+}
+
+/* Loading */
+.bubble.loading {
+  opacity: 0.6;
+}
+
+/* Input Area */
+.input-area {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background-color: var(--secondary);
+  border-top: 1rpx solid rgba(255,255,255,0.05);
+  flex-shrink: 0;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+}
+
+.input {
+  flex: 1;
+  background-color: var(--bg-dark);
+  border-radius: 40rpx;
+  padding: 20rpx 30rpx;
+  font-size: 28rpx;
+  color: var(--text-primary);
+}
+
+.input::placeholder {
+  color: var(--text-secondary);
+}
+
+.send-btn {
+  margin-left: 20rpx;
+  background-color: var(--bg-light);
+  color: var(--text-secondary);
+  padding: 20rpx 40rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  transition: all 0.2s;
+}
+
+.send-btn.active {
+  background-color: var(--primary);
+  color: white;
+}

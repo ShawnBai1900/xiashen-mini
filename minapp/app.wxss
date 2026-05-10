@@ -1,0 +1,127 @@
+/* 《我不是戏神》微信小程序 全局样式 */
+
+/* 颜色变量 */
+page {
+  --primary: #e94560;
+  --secondary: #16213e;
+  --bg-dark: #1a1a2e;
+  --bg-light: #0f3460;
+  --text-primary: #ffffff;
+  --text-secondary: #8892b0;
+  --accent: #533483;
+  --gold: #d4af37;
+}
+
+/* 全局字体 */
+page {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  background-color: var(--bg-dark);
+  line-height: 1.6;
+}
+
+/* 通用卡片 */
+.card {
+  background-color: var(--secondary);
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.3);
+}
+
+/* 通用按钮 */
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8rpx;
+  padding: 20rpx 40rpx;
+  font-size: 28rpx;
+  text-align: center;
+}
+
+.btn-primary:active {
+  opacity: 0.8;
+}
+
+/* 章节标题 */
+.chapter-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: var(--primary);
+  margin-bottom: 20rpx;
+}
+
+/* 角色名 */
+.character-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+/* 角色称号 */
+.character-title {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  margin-top: 8rpx;
+}
+
+/* 标签 */
+.tag {
+  display: inline-block;
+  padding: 8rpx 16rpx;
+  background-color: var(--bg-light);
+  color: var(--text-secondary);
+  border-radius: 4rpx;
+  font-size: 22rpx;
+  margin-right: 10rpx;
+}
+
+.tag-top10 {
+  background-color: rgba(233, 69, 96, 0.2);
+  color: var(--primary);
+}
+
+.tag-top20 {
+  background-color: rgba(83, 52, 131, 0.2);
+  color: #a78bfa;
+}
+
+/* Flex 工具类 */
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 间距 */
+.mt-10 { margin-top: 10rpx; }
+.mt-20 { margin-top: 20rpx; }
+.mt-30 { margin-top: 30rpx; }
+.mb-10 { margin-bottom: 10rpx; }
+.mb-20 { margin-bottom: 20rpx; }
+.mb-30 { margin-bottom: 30rpx; }
+
+/* 头像占位 */
+.avatar-placeholder {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: white;
+  font-weight: bold;
+}

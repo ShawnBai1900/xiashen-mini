@@ -1,0 +1,62 @@
+<!-- pages/characters/characters.wxml -->
+<view class="container">
+  <!-- Header -->
+  <view class="header">
+    <text class="header-title">角色列表</text>
+    <text class="header-subtitle">与 TOP20 角色对话</text>
+  </view>
+
+  <!-- Tab -->
+  <view class="tab-bar">
+    <view
+      class="tab-item {{activeTab === 'top10' ? 'active' : ''}}"
+      data-tab="top10"
+      bindtap="switchTab"
+    >
+      TOP1-10
+    </view>
+    <view
+      class="tab-item {{activeTab === 'top20' ? 'active' : ''}}"
+      data-tab="top20"
+      bindtap="switchTab"
+    >
+      TOP11-20
+    </view>
+  </view>
+
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <!-- Character Grid -->
+  <view wx:else class="character-grid">
+    <view
+      wx:for="{{activeTab === 'top10' ? top10 : top20}}"
+      wx:key="id"
+      class="character-card"
+      data-character="{{item}}"
+      bindtap="goToChat"
+    >
+      <!-- Rank Badge -->
+      <view class="rank-badge rank-{{item.rank <= 10 ? 'top' : 'sub'}}">
+        {{item.rank}}
+      </view>
+
+      <!-- Avatar -->
+      <view class="avatar" style="background-color: {{item.avatarColor}}">
+        {{item.name.substr(0, 1)}}
+      </view>
+
+      <!-- Info -->
+      <view class="info">
+        <text class="name">{{item.name}}</text>
+        <text class="title">{{item.title}}</text>
+        <text class="dao">{{item.dao}}</text>
+      </view>
+
+      <!-- Chat Button -->
+      <view class="chat-btn">💬</view>
+    </view>
+  </view>
+</view>

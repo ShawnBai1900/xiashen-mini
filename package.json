@@ -1,0 +1,26 @@
+{
+  "name": "xiashen-mini",
+  "version": "1.0.0",
+  "description": "《我不是戏神》微信小程序 - 角色对话互动平台",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "test": "node tests/run.js",
+    "lint": "eslint server/ minapp/ --ext .js"
+  },
+  "keywords": [
+    "wechat-miniapp",
+    "xiashen",
+    "chatbot"
+  ],
+  "author": "",
+  "license": "MIT",
+  "directories": {
+    "test": "tests"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1"
+  }
+}

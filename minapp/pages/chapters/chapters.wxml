@@ -1,0 +1,42 @@
+<!-- pages/chapters/chapters.wxml -->
+<view class="container">
+  <!-- Header -->
+  <view class="header">
+    <text class="header-title">经典段落</text>
+    <text class="header-subtitle">10个动人章节 · 随时阅读</text>
+  </view>
+
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <!-- Chapter List -->
+  <view wx:else class="chapter-list">
+    <view
+      wx:for="{{chapters}}"
+      wx:key="id"
+      class="chapter-card {{expandedId === item.id ? 'expanded' : ''}}"
+      bindtap="toggleChapter"
+      data-id="{{item.id}}"
+    >
+      <!-- Chapter Header -->
+      <view class="chapter-header">
+        <view class="chapter-meta">
+          <text class="chapter-source">{{item.source}}</text>
+        </view>
+        <view class="chapter-info">
+          <text class="chapter-title">{{item.title}}</text>
+        </view>
+        <view class="expand-icon">{{expandedId === item.id ? '▲' : '▼'}}</view>
+      </view>
+
+      <!-- Chapter Content (expanded) -->
+      <view wx:if="{{expandedId === item.id}}" class="chapter-content">
+        <text wx:if="{{item.fullContent}}">{{item.fullContent}}</text>
+        <text wx:elif="{{item.content}}">{{item.content}}</text>
+        <view wx:else class="loading-content">加载中...</view>
+      </view>
+    </view>
+  </view>
+</view>

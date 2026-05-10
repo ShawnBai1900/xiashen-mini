@@ -1,0 +1,65 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <!-- Content -->
+  <view wx:else>
+    <!-- Banner -->
+    <view class="banner">
+      <view class="banner-title">我不是戏神</view>
+      <view class="banner-subtitle">末代戏神 · 命运重启</view>
+      <view class="banner-tags">
+        <text class="tag">都市</text>
+        <text class="tag">奇幻</text>
+        <text class="tag">热血</text>
+        <text class="tag">多势力</text>
+      </view>
+    </view>
+
+    <!-- Book Intro -->
+    <view class="card book-intro" wx:if="{{book}}">
+      <view class="section-title">书籍简介</view>
+      <view class="book-summary">{{book.summary}}</view>
+      <view class="book-author">作者：{{book.author}}</view>
+    </view>
+
+    <!-- Quick Actions -->
+    <view class="quick-actions">
+      <view class="action-btn" bindtap="goToChapters">
+        <text class="action-icon">📖</text>
+        <text class="action-text">经典段落</text>
+      </view>
+      <view class="action-btn" bindtap="goToCharacters">
+        <text class="action-icon">💬</text>
+        <text class="action-text">角色对话</text>
+      </view>
+    </view>
+
+    <!-- Top Characters -->
+    <view class="card" wx:if="{{topCharacters.length > 0}}">
+      <view class="section-title">人气角色</view>
+      <view class="character-list">
+        <view
+          wx:for="{{topCharacters}}"
+          wx:key="id"
+          class="character-item"
+          data-character="{{item}}"
+          bindtap="goToChat"
+        >
+          <view class="avatar-placeholder" style="background-color: {{item.avatarColor}}">
+            {{item.name.substr(0, 1)}}
+          </view>
+          <view class="character-info">
+            <text class="character-name">{{item.name}}</text>
+            <text class="character-title">{{item.title}}</text>
+          </view>
+          <text class="chat-hint">💬</text>
+        </view>
+      </view>
+      <view class="more-link" bindtap="goToCharacters">查看全部20位角色 ></view>
+    </view>
+  </view>
+</view>

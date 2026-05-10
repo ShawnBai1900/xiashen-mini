@@ -1,0 +1,169 @@
+/* pages/characters/characters.wxss */
+
+.container {
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  padding-bottom: 40rpx;
+}
+
+/* Header */
+.header {
+  background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+  padding: 40rpx;
+  text-align: center;
+}
+
+.header-title {
+  display: block;
+  font-size: 44rpx;
+  font-weight: bold;
+  color: var(--primary);
+  margin-bottom: 10rpx;
+}
+
+.header-subtitle {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+}
+
+/* Tab Bar */
+.tab-bar {
+  display: flex;
+  background-color: var(--secondary);
+  padding: 0 40rpx;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 30rpx 0;
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  position: relative;
+}
+
+.tab-item.active {
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 4rpx;
+  background-color: var(--primary);
+  border-radius: 2rpx;
+}
+
+/* Loading */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 200rpx;
+  color: var(--text-secondary);
+}
+
+/* Character Grid */
+.character-grid {
+  display: flex;
+  flex-direction: column;
+  padding: 20rpx;
+  gap: 20rpx;
+}
+
+/* Character Card */
+.character-card {
+  display: flex;
+  align-items: center;
+  background-color: var(--secondary);
+  border-radius: 16rpx;
+  padding: 30rpx;
+  position: relative;
+  transition: transform 0.2s;
+}
+
+.character-card:active {
+  transform: scale(0.98);
+}
+
+/* Rank Badge */
+.rank-badge {
+  position: absolute;
+  top: -10rpx;
+  left: -10rpx;
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: bold;
+  color: white;
+}
+
+.rank-badge.rank-top {
+  background: linear-gradient(135deg, #e94560, #ff6b6b);
+  box-shadow: 0 2rpx 10rpx rgba(233, 69, 96, 0.4);
+}
+
+.rank-badge.rank-sub {
+  background: linear-gradient(135deg, #533483, #7c5cbf);
+  box-shadow: 0 2rpx 10rpx rgba(83, 52, 131, 0.4);
+}
+
+/* Avatar */
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: white;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+/* Info */
+.info {
+  flex: 1;
+  margin-left: 24rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.title {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  margin-top: 6rpx;
+}
+
+.dao {
+  font-size: 22rpx;
+  color: var(--primary);
+  margin-top: 6rpx;
+  background-color: rgba(233, 69, 96, 0.1);
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+  align-self: flex-start;
+}
+
+/* Chat Button */
+.chat-btn {
+  font-size: 48rpx;
+  opacity: 0.6;
+}

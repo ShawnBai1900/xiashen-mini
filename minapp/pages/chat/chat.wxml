@@ -1,0 +1,57 @@
+<!-- pages/chat/chat.wxml -->
+<view class="container">
+  <!-- Header Info -->
+  <view class="chat-header">
+    <view class="character-badge">
+      <text class="char-name">{{characterName}}</text>
+    </view>
+    <view class="reset-btn" bindtap="resetChat">重新开始</view>
+  </view>
+
+  <!-- Message List -->
+  <scroll-view
+    class="message-list"
+    scroll-y
+    scroll-top="{{scrollTop}}"
+  >
+    <!-- Welcome Message -->
+    <view wx:if="{{messages.length === 0}}" class="welcome">
+      <text>与 {{characterName}} 开始对话吧</text>
+    </view>
+
+    <!-- Messages -->
+    <view
+      wx:for="{{messages}}"
+      wx:key="index"
+      class="message {{item.role === 'user' ? 'user' : 'assistant'}}"
+    >
+      <view class="bubble {{item.role}}">
+        <text>{{item.content}}</text>
+      </view>
+    </view>
+
+    <!-- Loading -->
+    <view wx:if="{{loading}}" class="message assistant">
+      <view class="bubble assistant loading">
+        <text>...</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- Input Area -->
+  <view class="input-area">
+    <input
+      class="input"
+      type="text"
+      value="{{inputValue}}"
+      placeholder="输入消息..."
+      bindinput="onInput"
+      bindconfirm="sendMessage"
+      confirm-type="send"
+      maxlength="500"
+    />
+    <view class="send-btn {{inputValue.trim() ? 'active' : ''}}" bindtap="sendMessage">
+      <text>发送</text>
+    </view>
+  </view>
+</view>
