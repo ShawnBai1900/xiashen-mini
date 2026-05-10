@@ -7,7 +7,7 @@
       "name": "deepseek-chat",
       "timeout": 60,
       "memory": 256,
-      "handler": "functions/deepseek-chat/index.main",
+      "handler": "index.main",
       "envVariables": {
         "DEEPSEEK_API_KEY": ""
       }
@@ -16,7 +16,7 @@
       "name": "deepseek-chat-reset",
       "timeout": 10,
       "memory": 128,
-      "handler": "functions/deepseek-chat-reset/index.main"
+      "handler": "index.main"
     }
   ]
 }
