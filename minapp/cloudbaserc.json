@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/TencentCloudBase/cloudbase-framework/main/schema.json",
+  "envId": "shawnbai-0gg0icp01c146957",
+  "version": "2.0",
+  "functions": [
+    {
+      "name": "deepseek-chat",
+      "timeout": 60,
+      "memory": 256,
+      "handler": "functions/deepseek-chat/index.main",
+      "envVariables": {
+        "DEEPSEEK_API_KEY": ""
+      }
+    },
+    {
+      "name": "deepseek-chat-reset",
+      "timeout": 10,
+      "memory": 128,
+      "handler": "functions/deepseek-chat-reset/index.main"
+    }
+  ]
+}
