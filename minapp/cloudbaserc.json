@@ -9,7 +9,7 @@
       "memory": 256,
       "handler": "index.main",
       "envVariables": {
-        "DEEPSEEK_API_KEY": ""
+        "DEEPSEEK_API_KEY": "sk-c1dc989e0a8c4dc7b323c17784b81eb2"
       }
     },
     {
